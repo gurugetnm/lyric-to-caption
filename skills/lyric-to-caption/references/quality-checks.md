@@ -1,52 +1,29 @@
-# Quality checks
+# Final editorial review
 
-Run these privately on every batch, including revisions. Replace failures instead of explaining them.
+One private pass over every batch, including revisions. Replace failures instead of explaining them. These are judgment aids, not extra stages or scores.
 
-## 1. Hard vetoes
+## Cut any caption that
 
-Reject any caption that:
-
-- breaks a language, count, length, profanity or format instruction;
-- invents a personal event, partner, conversation, message or backstory for the poster (unless the user asked for that format);
-- reads like a text to a crush, a diary entry or a reply in a chat;
-- comments on the song instead of standing alone ("the second verse hits", "this beat though");
-- summarizes, translates or retells the lyric line by line;
-- is a generic motivational quote that fits any song;
+- breaks the output contract (count, language, script, word limit, format);
+- invents a personal event, partner, conversation or backstory for the poster;
+- reads like a text to a crush, a diary entry or a chat reply;
+- talks about the song instead of standing alone ("the second verse hits");
 - uses forced slang, awkward mixing or unnatural Sinhala;
-- contradicts the song's emotion (tenderness turned into insecurity, defiance turned into doubt);
-- presents myth, legend or contested history as established fact ("we flew first", "the real first kings");
-- asks for engagement ("comment if you relate", "tag someone").
+- flips the song's emotion (tenderness into insecurity, defiance into doubt);
+- states legend or contested history as fact;
+- asks for engagement ("tag someone", "comment if you relate").
 
-## 2. The stranger test
+## Two quick questions per caption
 
-Read each line alone, as a stranger scrolling past with the song playing.
+- **Substitution:** could this caption sit under almost any other song? If so, it's probably too generic. Find what is specific to this one.
+- **Paraphrase:** does it just restate the lyric in other words? If so, step back: say what the line means, how it feels or what it leaves unsaid.
 
-- Is the feeling recognizable on first read?
-- Does it need a backstory to make sense?
-- If a clever phrase needs decoding, would the plain version be stronger?
-- A short line that just sets the mood can pass. It doesn't need a takeaway.
+A short line that only sets a mood can pass both. Not every caption needs a takeaway.
 
-## 3. Duplicates by meaning
+## Across the batch
 
-Compare across the batch, earlier batches and saved rejections. Two lines with different words but the same point are duplicates. Keep the stronger one and write a different idea. Watch for:
-
-- the same opening or sentence shape repeated;
-- every line being a maxim, or every line being a question;
-- the song's physical images (rain, smoke, tears, roads) appearing again and again;
-- five captions that all teach the same lesson.
-
-## 4. Simplicity check
-
-Prefer the simpler line when it lands as hard. Remove setup words, filler intensifiers and staged pauses only if the line gets better. Don't sand off local idiom, musical repetition, deliberate roughness or ambiguity the song wants. Don't add slang, jokes or chatty asides to "sound human". Recheck any edited line against the vetoes.
-
-## 5. Weakest-line pass
-
-Before showing the batch, find the weakest caption in each language and replace it if it fails. Then reread the three picks against the song once more.
-
-## Picking the three
-
-- Different reasons to post: for example one direct, one atmospheric, one reflective.
-- Favour relatable and natural over clever or ornate.
-- No bonus for complexity, drama or unusual words.
-- No language quota for picks.
-- If saved preferences exist, let them break ties.
+- **Different ideas, not different wordings.** If two captions make the same point, keep the stronger and write another idea.
+- **Vary the shape.** Not every line a maxim, a question or "X, but Y". Don't open several lines the same way.
+- **Don't lean on the song's props.** If rain, smoke or roads appear in most lines, translate some of them into what they stand for.
+- **Prefer the plainer line when it lands as hard.** Trim filler, but keep local idiom, rhythm, roughness and ambiguity the song wants. Never add slang or jokes to sound human.
+- **Weakest line last.** Find the weakest caption in each language and replace it if it fails. A strong pick doesn't excuse filler lower down.
