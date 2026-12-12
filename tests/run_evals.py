@@ -18,6 +18,7 @@ import concurrent.futures as cf
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -29,6 +30,8 @@ sys.path.insert(0, str(ROOT / "tests"))
 from check_output import evaluate, load_evals  # noqa: E402
 
 SKILL = ROOT / "skills" / "lyric-to-caption"
+# Usage limits, login and API errors print a message instead of captions. Never score those.
+AGENT_ERROR = re.compile(r"hit your .*limit|usage limit|rate limit|not logged in|please run /login|API Error|ERROR:|unexpected status", re.I)
 MEMORY_FILES = ("approved.md", "rejected.md", "posted.md", "authored.md", "preferences.md")
 
 
@@ -145,6 +148,9 @@ def score(case, out):
     if not turns:
         return {"id": case["id"], "errors": ["no output"], "summary": {}}
     outputs = [t.read_text(encoding="utf-8") for t in turns]
+    failed = [o for o in outputs if AGENT_ERROR.search(o[:400])]
+    if failed:
+        return {"id": case["id"], "errors": ["agent error, not scored: " + failed[0].strip()[:120]], "summary": {}, "agent_error": True}
     before = seed_snapshot(case)
     exp = case["mechanical"]
     seed_name = exp.get("forbid_seed")
