@@ -270,11 +270,16 @@ Restart your agent afterwards. To delete your saved captions too, remove `~/.lyr
 
 ## Tested with
 
-Version 1.0.0 was tested on macOS with Claude Code 2.1.340 and Codex CLI 0.172.0 (model `gpt-6.2-sol`), using the synthetic prompts in [evals/evals.json](evals/evals.json):
+Version 1.1.0 was tested on macOS with Claude Code 2.1.346 (model `claude-opus-5-5`) and Codex CLI 0.172.0 (model `gpt-6.2-sol`), using the 25 synthetic cases in [evals/evals.json](evals/evals.json). Each case ran once per agent, so these are single runs, not averages.
 
-- Format checks (count, top picks, language split, script, hashtags, word limits) passed on 9 of 9 prompts in Claude Code and 8 of 9 in Codex.
-- A caption saved in Claude Code was recalled in Codex, and the reverse.
-- Installation was tested from clean temporary environments with `claude plugin marketplace add` and `claude plugin install`, Codex's `$skill-installer` script, a manual copy to `~/.agents/skills`, and `npx skills@1.10.1 add`. None of them touched an existing `~/.lyric-to-caption` folder.
+| Format checks (count, picks, language split, script, word limits, memory, injected instructions) | 1.0.0 | 1.1.0 |
+| --- | --- | --- |
+| Claude Code | 25 of 25 | 25 of 25 |
+| Codex | 21 of 25 | 24 of 25 |
+
+- Both versions were scored by the same checker. In 1.1.0 Codex wrote one 6-word caption where 5 was the limit. In 1.0.0 Codex left out the top picks three times, gave 2 picks for 2 captions, and used Sinhala script when romanized Sinhala was requested.
+- A cross-agent memory test passed 18 of 18 checks. Saves, rejections with reasons, a lasting genre rule, posting, rule replacement, deletion and duplicate refusal worked in both directions between Claude Code and Codex. A genre rule overrode a conflicting global rule, "make it colder" was not saved, and a 1.0.0-format memory file kept working. Codex without write access saved nothing and explained how to grant access.
+- Installation for 1.0.0 was tested from clean temporary environments with `claude plugin marketplace add` and `claude plugin install`, Codex's `$skill-installer` script, a manual copy to `~/.agents/skills`, and `npx skills@1.10.1 add`. None of them touched an existing `~/.lyric-to-caption` folder. The install layout hasn't changed in 1.1.0.
 
 These checks cover format and behaviour, not creative quality. Other agents, versions and models may behave differently.
 
@@ -284,7 +289,8 @@ These checks cover format and behaviour, not creative quality. Other agents, ver
 - The skill has no audio. It reads lyrics only. You can describe the beat, delivery or video, but it can't hear or see them.
 - Creative output is subjective and has not been objectively measured. The included evals check format mechanically. Whether a caption is good still needs a human, ideally a native speaker for non-English lines.
 - Agents may occasionally ignore an instruction. Restate hard constraints (count, language, word limit) when they matter.
-- **Known issue (Codex):** on a mixed-language request with a custom count, Codex repeatedly left out the top picks in testing. Ask for them ("and pick your top three") if they're missing. Codex may also label the picks in Sinhala for Sinhala-only requests.
+- Agents don't always count words exactly. If a strict word limit matters, check the batch or restate the limit.
+- Codex may label the picks in Sinhala for Sinhala-only requests. That's intended: the heading follows the caption language.
 - Respect the copyright of the lyrics you paste and the rules of the platform you post on.
 
 ## Troubleshooting
@@ -301,7 +307,7 @@ These checks cover format and behaviour, not creative quality. Other agents, ver
 
 **Codex says the model isn't supported.** Some Codex models aren't available on every account type. Pick one that works for your login with `codex -m <model>` or set `model` in `~/.codex/config.toml`. This is a Codex setting, not part of the skill.
 
-**Top picks are missing (Codex).** See the known issue under [Limitations](#limitations). Ask "and pick your top three".
+**Top picks are missing.** Ask "and pick your top three". Version 1.1.0 fixed the most common cause, where a request like "mixed captions only" was read as "no picks".
 
 **The captions feel off.** Tell the agent what's wrong in your own words ("too poetic", "this misreads the song, it's about leaving home"), then ask for more. Use "always ..." to make a preference last. Please consider opening a [caption quality issue](https://github.com/gurugetnm/lyric-to-caption/issues/new?template=caption-quality.yml) with synthetic lyrics.
 

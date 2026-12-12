@@ -20,6 +20,10 @@ All notable changes to this project are documented here. The format follows [Kee
 - 25 synthetic eval cases with a held-out split, `tests/run_evals.py` for real agent runs with isolated memory, `tests/blind_compare.py`, and a human review template with manual metrics.
 - Caption-quality issue form asks for skill version, genre, requested language and style, a synthetic reproduction and an optional preferred caption.
 
+### Fixed
+
+- Codex no longer drops the top picks when a request limits the caption language ("mixed captions only"). This was a known issue in 1.0.0.
+
 ### Compatibility
 
 - Memory files written by 1.0.0 work unchanged. `--note` is still accepted as `--reason`.
