@@ -1,0 +1,25 @@
+# Personal caption memory must never be committed.
+.lyric-to-caption/
+*.local.md
+approved.md
+rejected.md
+posted.md
+preferences.md
+!skills/**/references/*.md
+
+# Agent output from local eval runs
+evals/runs/
+*.response.txt
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# OS and tooling
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+skills-lock.json

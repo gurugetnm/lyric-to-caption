@@ -1,0 +1,28 @@
+name: Bug report
+description: Installation problems, ignored instructions, memory not saving, or script errors.
+labels: ["bug"]
+body:
+  - type: input
+    id: agent
+    attributes:
+      label: Agent, version and install method
+      placeholder: e.g. Codex 0.172 via $skill-installer
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include exact commands and error messages. Remove personal paths and saved captions.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system

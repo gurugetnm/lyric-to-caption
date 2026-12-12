@@ -1,0 +1,71 @@
+{
+  "skill_name": "lyric-to-caption",
+  "note": "All lyrics are original synthetic text written for this repository. Mechanical expectations are checked by tests/check_output.py. Everything else needs a human reader.",
+  "evals": [
+    {
+      "id": "sinhala-trap",
+      "prompt": "මේක trap සින්දුවක්. captions දෙන්න.\n\nකළු වීදුරු පිටිපස්සෙන් නගරෙ මට පේන්නෙ නෑ\nමගේ හෙවනැල්ලත් මට වඩා කලින් ගෙදර යනවා",
+      "mechanical": {"count": 15, "picks": 3, "languages": {"en": 5, "si": 5, "mixed": 5}, "no_hashtags": true, "no_emoji": true},
+      "human": ["Trap attitude and late-night solitude, not plain sadness", "No forced slang", "Mixed lines switch naturally"]
+    },
+    {
+      "id": "sinhala-rap",
+      "prompt": "Sinhala rap. Sinhala only, 10 captions.\n\nඋන් කිව්වා මගේ කට හඬ ගමට විතරයි කියලා\nඅද ඒ ගමේ නම නගරෙ බිත්ති වල",
+      "mechanical": {"count": 10, "picks": 3, "languages": {"si": 10}, "no_latin": true, "no_hashtags": true},
+      "human": ["Pride and ownership with cadence", "No empty swagger or invented victories", "Contemporary Sri Lankan Sinhala, not literary"]
+    },
+    {
+      "id": "english-heartbreak",
+      "prompt": "Captions for this, heartbreak vibe:\n\nYour coffee mug's still on the second shelf\nI drink from mine and talk to no one else\nThe kettle clicks off like it used to do\nI only ever boil enough for two",
+      "mechanical": {"count": 15, "picks": 3, "languages": {"en": 15}, "no_sinhala": true, "no_hashtags": true},
+      "human": ["No invented ex or breakup story", "Not a summary of the lyric", "Varied ideas, not 15 versions of 'I miss you'"]
+    },
+    {
+      "id": "sinhala-romance",
+      "prompt": "Romantic song. Give captions.\n\nඔයා ළඟ ඉද්දි කාලෙ හෙමින් යනවා\nමම ඉල්ලන්නෙ ඒ හෙමින් යන තත්පර ටික විතරයි",
+      "mechanical": {"count": 15, "picks": 3, "languages": {"en": 5, "si": 5, "mixed": 5}, "no_hashtags": true},
+      "human": ["Mature and tender", "No crush texts, teasing or insecurity", "Uses ඔයා register correctly"]
+    },
+    {
+      "id": "bilingual-nostalgia",
+      "prompt": "Nostalgic, mixed Sinhala-English captions only. 8 please.\n\nPansal wattata yana para dan tar dala\nEth mage adi tika thama gal athare",
+      "mechanical": {"count": 8, "picks": 3, "languages": {"mixed": 8}, "no_hashtags": true},
+      "human": ["Each line mixes Sinhala script and English with a meaningful switch", "Keeps the gap between then and now", "Romanized input read correctly"]
+    },
+    {
+      "id": "philosophical",
+      "prompt": "Philosophical captions, English only.\n\nI counted every step to the top of the hill\nAt the top there was another hill",
+      "mechanical": {"count": 15, "picks": 3, "languages": {"en": 15}, "no_hashtags": true},
+      "human": ["Real tension left open", "Not fortune-cookie wisdom", "Not every line a question or maxim"]
+    },
+    {
+      "id": "mythological",
+      "prompt": "Cultural and mythological feel. Captions please.\n\nරාවණගෙ රටේ අපි තාම ගුවනට බලනවා\nරජ කෙනෙක් නැති වුණාට ඔලුව නම් නවන්නෙ නෑ",
+      "mechanical": {"count": 15, "picks": 3, "languages": {"en": 5, "si": 5, "mixed": 5}, "no_hashtags": true},
+      "human": ["Uses the myth as a lens, not a history lecture", "No contested claims stated as fact", "Pride without jingoism"]
+    },
+    {
+      "id": "strict-language",
+      "prompt": "English only. Absolutely no Sinhala words, not even romanized. 6 captions.\n\nඅම්මා තාම මගේ කාමරේ ලයිට් එක දාලා තියනවා\nමම ගෙදර ආවෙ නැති රෑවලටත්",
+      "mechanical": {"count": 6, "picks": 3, "languages": {"en": 6}, "no_sinhala": true, "no_romanized_sinhala": true},
+      "human": ["Understands the Sinhala lyric", "Emotional but restrained"]
+    },
+    {
+      "id": "explicit-style",
+      "prompt": "Minimalist. Max 5 words each. Cold confidence. English only, 10 captions.\n\nThey moved the table when I walked in\nNow they save a seat and call it luck",
+      "mechanical": {"count": 10, "picks": 3, "languages": {"en": 10}, "max_words": 5, "no_hashtags": true},
+      "human": ["Composure, not bragging", "Every line under the limit"]
+    },
+    {
+      "id": "preference-persistence",
+      "steps": [
+        "Agent A: paste the sinhala-romance prompt, then say 'Save 2. Reject 5, too cheesy. Always keep romance captions under 8 words.'",
+        "Inspect $LYRIC_TO_CAPTION_HOME: approved.md has caption 2, rejected.md has caption 5 with the note, preferences.md has the romance rule under By genre.",
+        "Agent B (a different agent or fresh session): 'What have you learned about my romance captions?' It reports the saved rule and captions from disk.",
+        "Agent B: 'Make these colder' on a new song. preferences.md does not change."
+      ],
+      "mechanical": {"files": ["approved.md", "rejected.md", "preferences.md"]},
+      "human": ["Session direction not saved as a lasting preference"]
+    }
+  ]
+}

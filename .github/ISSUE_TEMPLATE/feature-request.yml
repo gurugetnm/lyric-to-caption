@@ -1,0 +1,15 @@
+name: Feature or language request
+description: Suggest a new language, genre or capability.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Synthetic example
+      description: A short original lyric and the kind of caption you'd want. No real lyrics.

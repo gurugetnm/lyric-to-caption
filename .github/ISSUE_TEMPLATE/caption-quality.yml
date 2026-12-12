@@ -1,0 +1,48 @@
+name: Caption quality
+description: The captions were unnatural, off-genre, cringe or misread the song.
+labels: ["quality"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please use **original lyrics you wrote yourself**, not lines from a real song. Don't include personal caption history or account details.
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and model
+      placeholder: e.g. Claude Code with Claude Sonnet, Codex with GPT-5
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Your prompt (synthetic lyrics only)
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Relevant output
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What felt wrong, and what would be better?
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Caption language
+      multiple: true
+      options: [English, Sinhala, Romanized Sinhala, Mixed, Other]
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: The lyrics in this issue are my own original text, not from a published song.
+          required: true
