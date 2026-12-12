@@ -64,13 +64,13 @@ For a single project, copy it to `.claude/skills/` in that project instead. A ma
 
 ### OpenAI Codex
 
-Codex reads skills from `~/.agents/skills/` (user) or `.agents/skills/` (repository). Use the built-in installer inside Codex:
+Use the built-in installer inside Codex:
 
 ```text
 $skill-installer install https://github.com/gurugetnm/lyric-to-caption/tree/main/skills/lyric-to-caption
 ```
 
-Or copy it manually:
+The installer puts the skill in `$CODEX_HOME/skills` (`~/.codex/skills` by default). Codex also reads `~/.agents/skills/` (user) and `.agents/skills/` (repository), so you can copy it manually instead:
 
 ```sh
 git clone https://github.com/gurugetnm/lyric-to-caption.git
@@ -182,6 +182,7 @@ Version 1.0.0 was tested on macOS with Claude Code 2.1.340 and Codex CLI 0.172.0
 
 - Format checks (count, top picks, language split, script, hashtags, word limits) passed on 9 of 9 prompts in Claude Code and 8 of 9 in Codex.
 - A caption saved in Claude Code was recalled in Codex, and the reverse.
+- Installation was tested from clean temporary environments with `claude plugin marketplace add` and `claude plugin install`, Codex's `$skill-installer` script, a manual copy to `~/.agents/skills`, and `npx skills@1.10.1 add`. None of them touched an existing `~/.lyric-to-caption` folder.
 
 These checks cover format and behaviour, not creative quality. Other agents, versions and models may behave differently.
 
