@@ -21,7 +21,7 @@ EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿]")
 ROMANIZED = re.compile(r"\b(mama|oya|oyage|mata|thama|nane|eka|api|amma|gedara|machan|hari|neda|nathi|nisa)\b", re.I)
 CAPTION = re.compile(r"^\s*(\d+)[.)]\s+(.*\S)\s*$")
 # A recommendation line: a short label (any language) followed only by caption numbers.
-PICKS = re.compile(r"^\s*[*_#>\s]*([^\d\n]{2,40}?)[*_\s]*[:\-–—]?[*_\s]*((?:\d+\s*(?:,|and|&|/|\s)\s*)*\d+)\s*[*_.]*\s*$", re.I)
+PICKS = re.compile(r"^\s*[*_#>\s]*(.{0,40}?)[*_\s]*[:\-–—·]?[*_\s]*(\d+(?:\s*(?:,|&|/|and|සහ)?\s*(?:and\s+)?\d+)*)\s*[*_.]*\s*$", re.I)
 
 
 def strip_marks(text):
