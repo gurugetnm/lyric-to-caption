@@ -208,6 +208,10 @@ def main():
             "skill_sha256": hashlib.sha256(skill_md.encode("utf-8")).hexdigest()[:12],
             "repo_commit": version(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"]),
             "config": "claude: installed lyric-to-caption plugin disabled per run" if args.agent == "claude" else "codex: workspace-write, memory folder added as writable"}
+    previous = Path(args.out) / "results.json"
+    if args.rescore and previous.exists():
+        # Keep the record of what actually ran; only note which checker rescored it.
+        meta = json.loads(previous.read_text(encoding="utf-8")).get("meta", meta) | {"rescored_at_commit": meta["repo_commit"]}
     (Path(args.out) / "results.json").write_text(json.dumps({"meta": meta, "results": results}, indent=1, ensure_ascii=False), encoding="utf-8")
     passed = sum(not r["errors"] for r in results)
     for r in results:
