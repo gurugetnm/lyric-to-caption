@@ -10,7 +10,7 @@
       "name": "lyric-to-caption",
       "source": "./",
       "description": "Turns song lyrics (English, Sinhala, romanized Sinhala, mixed and more) into original captions for TikTok, Reels and Shorts, with optional local preference learning.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "productivity",
       "tags": [
         "captions",

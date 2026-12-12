@@ -1,22 +1,47 @@
 name: Caption quality
-description: The captions were unnatural, off-genre, cringe or misread the song.
+description: The captions were unnatural, off-genre, generic, cringe or misread the song.
 labels: ["quality"]
 body:
   - type: markdown
     attributes:
       value: |
-        Please use **original lyrics you wrote yourself**, not lines from a real song. Don't include personal caption history or account details.
+        Please use **original lyrics you wrote yourself**, not lines from a real song. Don't include personal caption history, saved preferences or account details.
+  - type: input
+    id: version
+    attributes:
+      label: Skill version
+      description: From the `version` line in SKILL.md, or the release you installed.
+      placeholder: e.g. 1.1.0
+    validations:
+      required: true
   - type: input
     id: agent
     attributes:
       label: Agent and model
-      placeholder: e.g. Claude Code with Claude Sonnet, Codex with GPT-5
+      placeholder: e.g. Claude Code with Claude Sonnet, Codex with gpt-6.2-sol
     validations:
       required: true
+  - type: input
+    id: genre
+    attributes:
+      label: Genre or direction
+      placeholder: e.g. trap, romance, mythological
+  - type: dropdown
+    id: language
+    attributes:
+      label: Requested caption language
+      multiple: true
+      options: [Automatic, English, Sinhala, Romanized Sinhala, Mixed, Other]
+  - type: input
+    id: style
+    attributes:
+      label: Requested style, count or limits
+      placeholder: e.g. 10 captions, max 6 words, cold confidence
   - type: textarea
     id: prompt
     attributes:
-      label: Your prompt (synthetic lyrics only)
+      label: Synthetic reproduction prompt
+      description: The full prompt, with original lyrics, that shows the problem.
       render: text
     validations:
       required: true
@@ -30,15 +55,14 @@ body:
   - type: textarea
     id: problem
     attributes:
-      label: What felt wrong, and what would be better?
+      label: What felt wrong?
+      description: e.g. noun-swap mixing, retells the lyric, fits any song, invents a story, wrong register.
     validations:
       required: true
-  - type: dropdown
-    id: language
+  - type: textarea
+    id: alternative
     attributes:
-      label: Caption language
-      multiple: true
-      options: [English, Sinhala, Romanized Sinhala, Mixed, Other]
+      label: A caption you would prefer (optional)
   - type: checkboxes
     id: confirm
     attributes:

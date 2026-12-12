@@ -16,6 +16,15 @@ Thanks for helping improve Lyric to Caption. The project is deliberately small: 
 - Guidance for a new language or genre, with synthetic good and bad examples.
 - Fixes where the skill breaks an explicit instruction (count, language, length).
 - New eval cases in `evals/evals.json`.
+- Blind comparisons and compatibility reports for other agents or models.
+
+### Adding a language
+
+Add a short section to `references/languages.md`: script, register, address forms and what natural mixing looks like, with one or two synthetic contrasts. Don't add a separate file unless the section grows past a screen. Add at least one eval case, and say who checked the language (ideally a native speaker).
+
+### Adding an eval case
+
+Add an object to `evals/evals.json` with a unique `id`, `split` (`dev`, or `holdout` for cases that must not guide instruction changes), a synthetic `prompt`, `mechanical` expectations (see the `schema` at the top) and `human` notes for what a reader should check.
 
 ## Before opening a pull request
 
@@ -25,15 +34,20 @@ python3 -m unittest discover -s tests
 claude plugin validate .        # if you have Claude Code installed
 ```
 
-If you changed writing instructions, run the relevant eval prompts through at least one agent with a throwaway memory folder and check them:
+If you changed writing instructions, run the evals through at least one agent. Each case gets its own throwaway memory folder:
 
 ```sh
-export LYRIC_TO_CAPTION_HOME="$(mktemp -d)"
-# paste the eval prompt into your agent, save the reply to response.txt
-python3 tests/check_output.py <eval-id> response.txt
+python3 tests/run_evals.py --agent claude --split dev --out evals/runs/mine
+python3 tests/run_evals.py --agent codex --model <model> --split dev --out evals/runs/mine-codex
 ```
 
-`check_output.py` checks format only. In the PR, say which agent and model you used, paste a few outputs, and separate what the script verified from your own judgment of quality. Include both improvements and regressions.
+To compare against the previous version, run the old skill folder with `--skill`, then build anonymous pairs with `tests/blind_compare.py` and judge them with [evals/human-review.md](evals/human-review.md) before opening the key.
+
+Scripts check format only. In the PR, say which agent, model and skill version you used, paste a few outputs, and keep what the scripts verified separate from your own judgment of quality. Report regressions and ties as well as improvements. Don't post batch results as proof that captions are "better". Say what you compared and who judged it.
+
+### Reporting caption quality
+
+Use the [caption quality issue](https://github.com/gurugetnm/lyric-to-caption/issues/new?template=caption-quality.yml). A synthetic reproduction prompt, the output and one sentence on what felt wrong are more useful than a long description.
 
 ## Style
 

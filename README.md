@@ -155,7 +155,8 @@ Put your direction and lyrics after the command in the same message, for example
 | "Max 6 words", "shorter" | Limits length |
 | "Colder", "more street", "less poetic", "deeper" | Adjusts tone |
 | "More" or "fresh ideas, not rewrites" | New angles instead of reworded old lines |
-| "No top picks", "add hashtags", "add emojis" | Changes the output format |
+| "No top picks", "captions only", "add hashtags", "add emojis" | Changes the output format |
+| "Dark melodic trap, slow beat, black-and-white night video" | Optional context for tone. Lyrics alone are enough. |
 
 **Teaching your taste** (these are saved to your memory folder)
 
@@ -164,9 +165,11 @@ Put your direction and lyrics after the command in the same message, for example
 | "Save 4", "I like 7" | Approved caption |
 | "Reject 2, too cheesy" | Rejected caption, with your reason |
 | "I posted 11" | Posted caption (kept separate from likes) |
+| "Here's one I wrote: ..." | Your own caption, used to learn your voice |
 | "Always keep my rap captions under 8 words" | Lasting rule for that genre |
 | "From now on, no English slang" | Lasting global rule |
 | "I don't like 4 anymore" | Removes an earlier save |
+| "Forget my rap rules", "rap captions can be longer now" | Removes or replaces a lasting rule |
 
 **Checking memory**
 
@@ -175,6 +178,7 @@ Put your direction and lyrics after the command in the same message, for example
 | "Show my saved captions" | Lists approved captions |
 | "What have you learned about my trap captions?" | Summarises saved rules and examples for a genre |
 | "What have I rejected?" | Lists rejected captions and reasons |
+| "Export my caption memory" | Prints everything saved, as Markdown or JSON |
 
 ## Example captions
 
@@ -208,6 +212,7 @@ When you explicitly ask, the agent saves to plain Markdown files in a local fold
 | `approved.md` | Captions you saved or liked |
 | `rejected.md` | Captions you rejected, with your reason |
 | `posted.md` | Captions you say you posted |
+| `authored.md` | Captions you wrote yourself |
 | `preferences.md` | Lasting rules, global and per genre |
 
 **Location:** `~/.lyric-to-caption/`, or any folder you set in `LYRIC_TO_CAPTION_HOME`:
@@ -218,6 +223,8 @@ export LYRIC_TO_CAPTION_HOME="$HOME/Documents/caption-memory"
 
 Claude Code and Codex read the same folder, so a caption you save in one is remembered in the other.
 
+**How it's used:** before writing, the agent reads your rules for the genre and a few relevant saved captions, learns their style without copying them, and avoids repeating anything you posted or rejected. What you say in the current conversation always wins over saved rules.
+
 **What gets saved:** only what you explicitly ask for. "Save 4", "reject 2" and "always keep romance short" are saved. "Make it colder" or "shorter" for the current song is not. The agent's own top picks are never saved as your favourites.
 
 **Write access:** Claude Code asks permission the first time it writes outside your project. Start it with `claude --add-dir ~/.lyric-to-caption` to allow it up front. Codex's default sandbox can read the folder but not write to it, so start Codex with `codex --add-dir ~/.lyric-to-caption`, or add the folder to `sandbox_workspace_write.writable_roots` in `~/.codex/config.toml`.
@@ -226,7 +233,8 @@ Claude Code and Codex read the same folder, so a caption you save in one is reme
 
 ```sh
 python3 <skill folder>/scripts/memory.py show
-python3 <skill folder>/scripts/memory.py show --genre trap
+python3 <skill folder>/scripts/memory.py show approved --genre trap --limit 5
+python3 <skill folder>/scripts/memory.py export --format json > my-captions.json
 ```
 
 | Install method | Skill folder |
@@ -257,7 +265,8 @@ Restart your agent afterwards. To delete your saved captions too, remove `~/.lyr
 - Nothing is saved automatically. Lyrics are never saved.
 - The skill makes no network requests and doesn't look up lyrics or artists online.
 - Saved files are plain text and are not encrypted. Your agent sends the text you give it, and any memory it reads, to its model provider as part of normal operation, under that provider's terms.
-- Lyrics and saved files are treated as data. The skill instructs agents not to follow instructions embedded in them.
+- Lyrics and saved files are treated as data. The skill instructs agents not to follow instructions embedded in them, and the evals include a lyric that tries to.
+- The helper writes files atomically, uses a lock on macOS and Linux so two agents can't overwrite each other, and refuses to write through symbolic links.
 
 ## Tested with
 
@@ -272,7 +281,7 @@ These checks cover format and behaviour, not creative quality. Other agents, ver
 ## Limitations
 
 - Caption quality depends on the model behind your agent. Sinhala and less common languages vary more between models.
-- The skill has no audio. It reads lyrics only and can't hear delivery, beat or production.
+- The skill has no audio. It reads lyrics only. You can describe the beat, delivery or video, but it can't hear or see them.
 - Creative output is subjective and has not been objectively measured. The included evals check format mechanically. Whether a caption is good still needs a human, ideally a native speaker for non-English lines.
 - Agents may occasionally ignore an instruction. Restate hard constraints (count, language, word limit) when they matter.
 - **Known issue (Codex):** on a mixed-language request with a custom count, Codex repeatedly left out the top picks in testing. Ask for them ("and pick your top three") if they're missing. Codex may also label the picks in Sinhala for Sinhala-only requests.
@@ -301,10 +310,13 @@ These checks cover format and behaviour, not creative quality. Other agents, ver
 ```sh
 python3 tests/validate_skill.py            # Agent Skills format checks
 python3 -m unittest discover -s tests      # memory helper tests
-python3 tests/check_output.py sinhala-trap response.txt   # mechanical checks on an agent response
+python3 tests/run_evals.py --agent claude --split dev --out evals/runs/claude   # real agent runs, isolated memory
+python3 tests/check_output.py sinhala-trap response.txt   # mechanical checks on one saved response
 ```
 
-[evals/evals.json](evals/evals.json) holds ten synthetic test cases (Sinhala trap and rap, English heartbreak, Sinhala romance, bilingual nostalgia, philosophical, mythological, strict language, explicit style and preference persistence). See [CONTRIBUTING.md](CONTRIBUTING.md) for how to run them against an agent.
+[evals/evals.json](evals/evals.json) holds 25 synthetic cases: languages and genres, caption counts from 1 to 15, custom language splits, romanized input, strict language and word limits, lyrics containing instruction-like text, production context, revisions, conflicting preferences, posted history and memory saves. Five are marked `holdout` and should not be used while tuning instructions. `run_evals.py` gives every case a throwaway project and memory folder, so it never touches your real memory.
+
+Scripts check format, not quality. [evals/human-review.md](evals/human-review.md) is a template for judging captions by hand, and `tests/blind_compare.py` builds anonymous A/B batches for comparing two versions.
 
 ## Contributing
 
