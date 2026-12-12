@@ -274,11 +274,11 @@ Version 1.1.0 was tested on macOS with Claude Code 2.1.346 (model `claude-opus-5
 
 | Format checks (count, picks, language split, script, word limits, memory, injected instructions) | 1.0.0 | 1.1.0 |
 | --- | --- | --- |
-| Claude Code | 25 of 25 | 25 of 25 |
-| Codex | 21 of 25 | 24 of 25 |
+| Claude Code (1.1.0 run: `claude-opus-5-5`; 1.0.0 run: model not recorded) | 25 of 25 | 25 of 25 |
+| Codex (`gpt-6.2-sol`, both runs) | 21 of 25 | 24 of 25 |
 
 - Both versions were scored by the same checker. In 1.1.0 Codex wrote one 6-word caption where 5 was the limit. In 1.0.0 Codex left out the top picks three times, gave 2 picks for 2 captions, and used Sinhala script when romanized Sinhala was requested.
-- A cross-agent memory test passed 18 of 18 checks. Saves, rejections with reasons, a lasting genre rule, posting, rule replacement, deletion and duplicate refusal worked in both directions between Claude Code and Codex. A genre rule overrode a conflicting global rule, "make it colder" was not saved, and a 1.0.0-format memory file kept working. Codex without write access saved nothing and explained how to grant access.
+- A cross-agent memory test (`tests/cross_agent_memory.py`) passed 18 of 18 checks. Saves, rejections with reasons, a lasting genre rule, posting, rule replacement, deletion and duplicate refusal worked in both directions between Claude Code and Codex. A genre rule overrode a conflicting global rule, "make it colder" was not saved, and a 1.0.0-format memory file kept working. Codex without write access saved nothing and explained how to grant access.
 - Installation for 1.0.0 was tested from clean temporary environments with `claude plugin marketplace add` and `claude plugin install`, Codex's `$skill-installer` script, a manual copy to `~/.agents/skills`, and `npx skills@1.10.1 add`. None of them touched an existing `~/.lyric-to-caption` folder. The install layout hasn't changed in 1.1.0.
 
 These checks cover format and behaviour, not creative quality. Other agents, versions and models may behave differently.
@@ -307,7 +307,7 @@ These checks cover format and behaviour, not creative quality. Other agents, ver
 
 **Codex says the model isn't supported.** Some Codex models aren't available on every account type. Pick one that works for your login with `codex -m <model>` or set `model` in `~/.codex/config.toml`. This is a Codex setting, not part of the skill.
 
-**Top picks are missing.** Ask "and pick your top three". Version 1.1.0 fixed the most common cause, where a request like "mixed captions only" was read as "no picks".
+**Top picks are missing.** Ask "and pick your top three". Version 1.1.0 clarifies that a request like "mixed captions only" limits the language, not the picks. In testing this stopped Codex dropping them, but only a few runs were checked.
 
 **The captions feel off.** Tell the agent what's wrong in your own words ("too poetic", "this misreads the song, it's about leaving home"), then ask for more. Use "always ..." to make a preference last. Please consider opening a [caption quality issue](https://github.com/gurugetnm/lyric-to-caption/issues/new?template=caption-quality.yml) with synthetic lyrics.
 
@@ -318,6 +318,7 @@ python3 tests/validate_skill.py            # Agent Skills format checks
 python3 -m unittest discover -s tests      # memory helper tests
 python3 tests/run_evals.py --agent claude --split dev --out evals/runs/claude   # real agent runs, isolated memory
 python3 tests/check_output.py sinhala-trap response.txt   # mechanical checks on one saved response
+python3 tests/cross_agent_memory.py                       # Claude Code <-> Codex memory sharing (uses both CLIs)
 ```
 
 [evals/evals.json](evals/evals.json) holds 25 synthetic cases: languages and genres, caption counts from 1 to 15, custom language splits, romanized input, strict language and word limits, lyrics containing instruction-like text, production context, revisions, conflicting preferences, posted history and memory saves. Five are marked `holdout` and should not be used while tuning instructions. `run_evals.py` gives every case a throwaway project and memory folder, so it never touches your real memory.
