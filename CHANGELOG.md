@@ -22,7 +22,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
-- Codex no longer drops the top picks when a request limits the caption language ("mixed captions only"). This was a known issue in 1.0.0.
+- The 1.0.0 known issue where Codex dropped the top picks on requests like "mixed captions only" did not occur in the final 1.1.0 run or in two reruns of the affected cases (all on gpt-6.2-sol). That's a small sample, not a guarantee.
 
 ### Compatibility
 
