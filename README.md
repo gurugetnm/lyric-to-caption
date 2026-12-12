@@ -13,6 +13,32 @@ Paste a verse, optionally say what you want ("trap, English only, cold"), and yo
 
 > **This is a skill, not a model.** It is a set of plain-text instructions that a compatible AI agent (Claude Code, OpenAI Codex or another agent that supports Agent Skills) loads when you ask for captions. You need access to one of those agents, under its own pricing and usage limits. The skill does not provide AI inference, run any server or call any external API.
 
+**Contents:** [Quick start](#quick-start) · [Installation](#installation) · [Usage](#usage) · [Commands and phrases](#commands-and-phrases) · [Personalization](#personalization) · [Updating and uninstalling](#updating-and-uninstalling) · [Troubleshooting](#troubleshooting) · [Privacy](#privacy-design) · [Limitations](#limitations)
+
+## Quick start
+
+Claude Code, in three steps:
+
+```sh
+# 1. Install (once)
+claude plugin marketplace add gurugetnm/lyric-to-caption
+claude plugin install lyric-to-caption@lyric-to-caption
+
+# 2. Create a memory folder and a working folder, then start Claude Code
+mkdir -p ~/.lyric-to-caption ~/Documents/Captions
+cd ~/Documents/Captions && claude --add-dir ~/.lyric-to-caption
+```
+
+3. Paste your lyrics, with an optional direction on its own line, and press Enter:
+
+```text
+Trap song, keep it cold.
+
+<your lyrics>
+```
+
+You get 15 numbered captions and three top picks. Reply with "more", "English only", "save 4" or "reject 2, too cheesy". Codex works the same way: see [OpenAI Codex](#openai-codex).
+
 ## Features
 
 - **Lyric interpretation:** separates literal images, emotion, underlying idea, atmosphere and tempting misreadings. Keeps deliberate double meanings open.
@@ -78,7 +104,7 @@ mkdir -p ~/.agents/skills
 cp -R lyric-to-caption/skills/lyric-to-caption ~/.agents/skills/
 ```
 
-Restart Codex after installing. Mention `$lyric-to-caption` or just paste lyrics and ask for captions.
+Restart Codex after installing, then start it with access to your memory folder: `codex --add-dir ~/.lyric-to-caption`. Mention `$lyric-to-caption` or just paste lyrics and ask for captions.
 
 ### Skills CLI (Claude Code, Codex and other agents)
 
@@ -96,7 +122,7 @@ Any agent that supports the [Agent Skills specification](https://agentskills.io/
 
 ## Usage
 
-Paste lyrics and, optionally, a direction:
+There's nothing to configure. Paste lyrics and, optionally, a direction. The skill loads automatically when you ask for captions:
 
 ```text
 Captions for this. Trap, keep it cold.
@@ -105,15 +131,50 @@ Captions for this. Trap, keep it cold.
 කවුරුත් නැති කාමරේ මට ඉන්නෙ ඇය විතරයි
 ```
 
-More requests that work:
+Numbers in your replies refer to the latest batch, so "save 3" means caption 3 from the list you just saw.
 
-- "Give me 30. English only. Silent confidence."
-- "Sinhala only, max 6 words each."
-- "More, but less poetic." / "Give me fresh ideas, not rewrites."
-- "Reject 6 and 9, too cheesy. Save 3."
-- "I posted 11."
-- "Always keep my rap captions under 8 words."
-- "What have you learned about my romance captions?"
+## Commands and phrases
+
+There is one slash command. Everything else is plain language.
+
+| Install method | Slash command |
+| --- | --- |
+| Claude Code plugin | `/lyric-to-caption:lyric-to-caption` (type `/lyric` and press Tab) |
+| Manual copy or skills CLI (Claude Code) | `/lyric-to-caption` |
+| Codex | `$lyric-to-caption` |
+
+Put your direction and lyrics after the command in the same message, for example `/lyric-to-caption:lyric-to-caption English only, 10 captions` followed by the lyrics. The command is optional: pasting lyrics and asking for captions does the same thing.
+
+**Generating and changing captions** (these apply to the current song only)
+
+| Say | What happens |
+| --- | --- |
+| "Give me 30" | Changes the caption count |
+| "English only", "Sinhala only", "mixed only" | Restricts the language until you change it |
+| "Romanized Sinhala" | Writes Sinhala in Latin letters instead of Sinhala script |
+| "Max 6 words", "shorter" | Limits length |
+| "Colder", "more street", "less poetic", "deeper" | Adjusts tone |
+| "More" or "fresh ideas, not rewrites" | New angles instead of reworded old lines |
+| "No top picks", "add hashtags", "add emojis" | Changes the output format |
+
+**Teaching your taste** (these are saved to your memory folder)
+
+| Say | Saved as |
+| --- | --- |
+| "Save 4", "I like 7" | Approved caption |
+| "Reject 2, too cheesy" | Rejected caption, with your reason |
+| "I posted 11" | Posted caption (kept separate from likes) |
+| "Always keep my rap captions under 8 words" | Lasting rule for that genre |
+| "From now on, no English slang" | Lasting global rule |
+| "I don't like 4 anymore" | Removes an earlier save |
+
+**Checking memory**
+
+| Say | What happens |
+| --- | --- |
+| "Show my saved captions" | Lists approved captions |
+| "What have you learned about my trap captions?" | Summarises saved rules and examples for a genre |
+| "What have I rejected?" | Lists rejected captions and reasons |
 
 ## Example captions
 
@@ -161,12 +222,34 @@ Claude Code and Codex read the same folder, so a caption you save in one is reme
 
 **Write access:** Claude Code asks permission the first time it writes outside your project. Start it with `claude --add-dir ~/.lyric-to-caption` to allow it up front. Codex's default sandbox can read the folder but not write to it, so start Codex with `codex --add-dir ~/.lyric-to-caption`, or add the folder to `sandbox_workspace_write.writable_roots` in `~/.codex/config.toml`.
 
-**Edit or reset:** open the files in any text editor, or delete the folder to start fresh. You can also manage memory yourself:
+**Edit or reset:** open the files in any text editor, or delete the folder to start fresh. To view memory from a terminal, use the helper script in the skill folder (the path depends on how you installed it):
 
 ```sh
-python3 ~/.claude/skills/lyric-to-caption/scripts/memory.py show
-python3 ~/.claude/skills/lyric-to-caption/scripts/memory.py show --genre trap
+python3 <skill folder>/scripts/memory.py show
+python3 <skill folder>/scripts/memory.py show --genre trap
 ```
+
+| Install method | Skill folder |
+| --- | --- |
+| Claude Code plugin | `~/.claude/plugins/cache/lyric-to-caption/lyric-to-caption/<version>/skills/lyric-to-caption` |
+| Manual copy (Claude Code) | `~/.claude/skills/lyric-to-caption` |
+| Codex `$skill-installer` | `~/.codex/skills/lyric-to-caption` |
+| Manual copy (Codex) or skills CLI | `~/.agents/skills/lyric-to-caption` |
+
+Or ask your agent: "show my saved captions".
+
+## Updating and uninstalling
+
+Your memory folder is separate from the skill, so updating or uninstalling never touches your saved captions.
+
+| Install method | Update | Uninstall |
+| --- | --- | --- |
+| Claude Code plugin | `claude plugin marketplace update lyric-to-caption`, then `claude plugin update lyric-to-caption@lyric-to-caption` | `claude plugin uninstall lyric-to-caption@lyric-to-caption`, then `claude plugin marketplace remove lyric-to-caption` |
+| Codex `$skill-installer` | Delete `~/.codex/skills/lyric-to-caption` and install again | Delete `~/.codex/skills/lyric-to-caption` |
+| Manual copy | Copy the new folder over the old one | Delete the copied folder |
+| Skills CLI | `npx skills update` | `npx skills remove lyric-to-caption -g` |
+
+Restart your agent afterwards. To delete your saved captions too, remove `~/.lyric-to-caption` (or your `LYRIC_TO_CAPTION_HOME` folder).
 
 ## Privacy design
 
@@ -195,6 +278,24 @@ These checks cover format and behaviour, not creative quality. Other agents, ver
 - **Known issue (Codex):** on a mixed-language request with a custom count, Codex repeatedly left out the top picks in testing. Ask for them ("and pick your top three") if they're missing. Codex may also label the picks in Sinhala for Sinhala-only requests.
 - Respect the copyright of the lyrics you paste and the rules of the platform you post on.
 
+## Troubleshooting
+
+**Claude Code asks whether to trust my home folder.** You started it from your home directory. Start it from a dedicated folder instead, for example `cd ~/Documents/Captions && claude --add-dir ~/.lyric-to-caption`.
+
+**Claude Code asks about `~/.lyric-to-caption`.** That's the memory folder. Choose "Yes, add it" so the skill can save your likes and rejections.
+
+**It asks permission to run `python3 .../memory.py`.** That's the helper that saves to your memory folder. Allow it, or decline and the agent will edit the Markdown files directly.
+
+**The skill doesn't seem to load.** Restart the agent after installing. In Claude Code, run `claude plugin list` and check that `lyric-to-caption@lyric-to-caption` is enabled. You can also call it explicitly with the slash command.
+
+**"Save 4" didn't save anything in Codex.** Codex's sandbox can't write outside the project by default. Start Codex with `codex --add-dir ~/.lyric-to-caption`.
+
+**Codex says the model isn't supported.** Some Codex models aren't available on every account type. Pick one that works for your login with `codex -m <model>` or set `model` in `~/.codex/config.toml`. This is a Codex setting, not part of the skill.
+
+**Top picks are missing (Codex).** See the known issue under [Limitations](#limitations). Ask "and pick your top three".
+
+**The captions feel off.** Tell the agent what's wrong in your own words ("too poetic", "this misreads the song, it's about leaving home"), then ask for more. Use "always ..." to make a preference last. Please consider opening a [caption quality issue](https://github.com/gurugetnm/lyric-to-caption/issues/new?template=caption-quality.yml) with synthetic lyrics.
+
 ## Development and testing
 
 ```sh
@@ -209,6 +310,10 @@ python3 tests/check_output.py sinhala-trap response.txt   # mechanical checks on
 
 Issues and pull requests are welcome, especially caption quality reports from native speakers and support for more languages. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. Never include real song lyrics or personal caption history in issues or pull requests.
 
+## Author
+
+Created and maintained by **Thevindu Guruge** ([@gurugetnm](https://github.com/gurugetnm)).
+
 ## License
 
-[MIT](LICENSE). Third-party acknowledgements are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE) © 2026 Thevindu Guruge. Third-party acknowledgements are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

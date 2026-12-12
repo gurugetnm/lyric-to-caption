@@ -4,6 +4,7 @@ description: Turns song lyrics into original, natural social media captions for 
 license: MIT
 metadata:
   version: "1.0.0"
+  author: "Thevindu Guruge"
   repository: "https://github.com/gurugetnm/lyric-to-caption"
 ---
 

@@ -1,7 +1,7 @@
 {
   "name": "lyric-to-caption",
   "owner": {
-    "name": "gurugetnm",
+    "name": "Thevindu Guruge",
     "url": "https://github.com/gurugetnm"
   },
   "description": "Agent skill that turns song lyrics into natural social media captions.",
@@ -19,7 +19,11 @@
         "sinhala",
         "multilingual",
         "creative-writing"
-      ]
+      ],
+      "author": {
+        "name": "Thevindu Guruge",
+        "url": "https://github.com/gurugetnm"
+      }
     }
   ]
 }
