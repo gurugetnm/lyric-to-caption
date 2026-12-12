@@ -155,7 +155,7 @@ Put your direction and lyrics after the command in the same message, for example
 | "Max 6 words", "shorter" | Limits length |
 | "Colder", "more street", "less poetic", "deeper" | Adjusts tone |
 | "More" or "fresh ideas, not rewrites" | New angles instead of reworded old lines |
-| "No top picks", "captions only", "add hashtags", "add emojis" | Changes the output format |
+| "No top picks", "just the list", "add hashtags", "add emojis" | Changes the output format |
 | "Dark melodic trap, slow beat, black-and-white night video" | Optional context for tone. Lyrics alone are enough. |
 
 **Teaching your taste** (these are saved to your memory folder)
